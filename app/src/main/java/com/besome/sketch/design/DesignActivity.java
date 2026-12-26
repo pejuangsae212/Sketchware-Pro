@@ -737,7 +737,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         item.setTitle(expanded ? R.string.common_word_close : R.string.logic_search_events);
     }
 
-    @Override
+        @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
         if (itemId == R.id.design_actionbar_titleopen_drawer) {
@@ -752,6 +752,17 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 updateSearchMenuItem(item);
                 invalidateOptionsMenu();
             }
+            return true;
+        } else if (itemId == R.id.design_option_menu_full_source) {
+            saveProject();
+            Intent intent = new Intent(this, SourceFileListActivity.class);
+            intent.putExtra(SourceFileListActivity.EXTRA_SC_ID, sc_id);
+            if (q != null) {
+                intent.putExtra(SourceFileListActivity.EXTRA_MANIFEST_PATH, q.androidManifestPath);
+                intent.putExtra(SourceFileListActivity.EXTRA_JAVA_PATH, q.javaFilesPath);
+                intent.putExtra(SourceFileListActivity.EXTRA_LAYOUT_PATH, q.layoutFilesPath);
+            }
+            startActivity(intent);
             return true;
         }
 

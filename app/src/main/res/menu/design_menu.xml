@@ -22,5 +22,9 @@
         android:orderInCategory="110"
         android:title="@string/common_word_design_drawer"
         app:showAsAction="always" />
+    
+    <item
+        android:id="@+id/design_option_menu_full_source"
+        android:title="Full Source Editor" />
 
 </menu>

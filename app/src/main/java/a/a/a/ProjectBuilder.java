@@ -509,7 +509,8 @@ public class ProjectBuilder {
     /**
      * Run Eclipse Compiler to compile Java files.
      */
-    public void compileJavaCode() throws zy, IOException {
+        public void compileJavaCode() throws zy, IOException {
+        applyFullSourceOverrides();
         long savedTimeMillis = System.currentTimeMillis();
 
         if (new StringfogHandler(yq.sc_id).isStringfogEnabled()) {

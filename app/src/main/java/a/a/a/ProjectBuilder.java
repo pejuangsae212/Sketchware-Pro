@@ -92,6 +92,7 @@ import proguard.ConfigurationParser;
 import proguard.ParseException;
 import proguard.ProGuard;
 import pro.sketchware.R;
+import pro.sketchware.override.OverrideManager;
 import mod.hey.studios.util.Helper;
 
 public class ProjectBuilder {
@@ -197,11 +198,48 @@ public class ProjectBuilder {
     }
 
     /**
+     * Full Source Editor: file di .sketchware/data/<sc_id>/override/
+     * menimpa file hasil generate sebelum compile.
+     * Struktur: override/AndroidManifest.xml
+     *           override/java/com/app/MainActivity.java
+     *           override/res/layout/main.xml
+     *           override/res/values/strings.xml
+     */
+    public void applyFullSourceOverrides() {
+        try {
+            File projectDataDir = new File(FileUtil.getExternalStorageDir()
+                    + "/.sketchware/data/" + yq.sc_id);
+            File overrideDir = OverrideManager.getOverrideDir(projectDataDir);
+            if (!overrideDir.isDirectory()) return;
+
+            int count = 0;
+            if (OverrideManager.copySingleFile(
+                    new File(overrideDir, "AndroidManifest.xml"),
+                    new File(yq.androidManifestPath))) count++;
+
+            count += OverrideManager.copyDirectory(
+                    new File(overrideDir, "java"),
+                    new File(yq.javaFilesPath));
+
+            File resDir = new File(yq.layoutFilesPath).getParentFile();
+            if (resDir != null) {
+                count += OverrideManager.copyDirectory(
+                        new File(overrideDir, "res"), resDir);
+            }
+            LogUtil.d(TAG, "Full Source Editor: applied " + count + " override file(s)");
+        } catch (Exception e) {
+            LogUtil.e(TAG, "Failed to apply full source overrides", e);
+        }
+    }
+
+    
+    /**
      * Compile resources and log time needed.
      *
      * @throws Exception Thrown when anything goes wrong while compiling resources
      */
     public void compileResources() throws Exception {
+                applyFullSourceOverrides();
         timestampResourceCompilationStarted = System.currentTimeMillis();
         ResourceCompiler compiler = new ResourceCompiler(
                 this,

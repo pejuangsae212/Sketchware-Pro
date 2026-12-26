@@ -51,6 +51,19 @@ public final class OverrideManager {
         if (!overrideDir.isDirectory()) return 0;
         return copyRecursive(overrideDir, generatedRootDir);
     }
+    public static int copyDirectory(File sourceDir, File targetDir) throws IOException {
+        if (!sourceDir.isDirectory()) return 0;
+        if (!targetDir.exists()) targetDir.mkdirs();
+        return copyRecursive(sourceDir, targetDir);
+    }
+
+    public static boolean copySingleFile(File sourceFile, File targetFile) throws IOException {
+        if (!sourceFile.isFile()) return false;
+        File parent = targetFile.getParentFile();
+        if (parent != null && !parent.exists()) parent.mkdirs();
+        copyFile(sourceFile, targetFile);
+        return true;
+    }
 
     private static int copyRecursive(File source, File target) throws IOException {
         int count = 0;

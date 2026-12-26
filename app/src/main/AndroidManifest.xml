@@ -307,11 +307,16 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-<activity
-    android:name="pro.sketchware.override.FullSourceEditorActivity"
-    android:exported="false"
-    android:windowSoftInputMode="adjustResize" />
-        
+        <activity
+            android:name="pro.sketchware.override.FullSourceEditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="pro.sketchware.override.SourceFileListActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize" />
+
     </application>
 
 </manifest>
